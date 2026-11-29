@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Depresso Espresso — Pure Veg Comfort for Impure Sleep Schedules</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & DM Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F3EC',
+            paper: '#FFFDF9',
+            sand: '#E8DFD1',
+            espresso: '#2C1D18',
+            roast: '#4A342B',
+            'roast-muted': '#6F584D',
+            terracotta: '#8C4A32',
+            'terracotta-dark': '#703925',
+            veg: '#1F7A3E',
+            'veg-bg': '#EBF6EE',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F7F3EC;
+      color: #2C1D18;
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+    /* FSSAI-style Pure Veg Indicator */
+    .veg-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid #1F7A3E;
+      border-radius: 3px;
+      flex-shrink: 0;
+      background: #FFFDF9;
+    }
+    .veg-mark::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #1F7A3E;
+    }
+    /* Thermal Receipt Dashed Frame */
+    .receipt-box {
+      background: #FFFDF9;
+      border: 1.5px dashed #BFAEA0;
+    }
+    /* Hide scrollbar for horizontal pill lists */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Print Styles: Print ONLY the verified thermal receipt slip */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-slip,
+      #printable-slip * {
+        visibility: visible !important;
+      }
+      #printable-slip {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 420px !important;
+        margin: 0 auto !important;
+        padding: 20px !important;
+        border: 1.5px dashed #2C1D18 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <button onclick="switchView('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-espresso text-paper flex items-center justify-center font-serif font-bold text-lg tracking-tight group-hover:bg-terracotta transition-colors">
+          DE
+        </div>
+        <div>
+          <div class="font-serif text-xl sm:text-2xl font-bold text-espresso leading-tight tracking-tight">
+            Depresso Espresso
+          </div>
+          <div class="text-[11px] uppercase tracking-[0.14em] text-terracotta font-semibold hidden sm:block">
+            100% Pure Veg · 6 Cities
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+        <button data-nav="home" onclick="switchView('home')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-espresso bg-sand/70 transition-colors">
+          Outlets
+        </button>
+        <button data-nav="reserve" onclick="switchView('reserve')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-roast-muted hover:text-espresso hover:bg-sand/50 transition-colors">
+          Reservations
+        </button>
+        <button data-nav="about" onclick="switchView('about')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-roast-muted hover:text-espresso hover:bg-sand/50 transition-colors">
+          About
+        </button>
+        <button data-nav="contact" onclick="switchView('contact')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-roast-muted hover:text-espresso hover:bg-sand/50 transition-colors">
+          Contact
+        </button>
+      </nav>
+
+      <!-- Right Controls: Contextual Cart Button (Hidden on Landing Page) + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="nav-cart-btn" onclick="openCartDrawer()" class="hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-espresso text-paper hover:bg-terracotta transition-colors text-sm font-semibold shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span>Cart</span>
+          <span id="nav-cart-count" class="px-1.5 py-0.5 text-xs rounded-md bg-paper text-espresso font-bold">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl border border-sand text-espresso hover:bg-sand/50" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-sand bg-paper px-4 py-3 space-y-1">
+      <button onclick="switchView('home'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-espresso hover:bg-sand/50">Outlets</button>
+      <button onclick="switchView('reserve'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-espresso hover:bg-sand/50">Reservations</button>
+      <button onclick="switchView('about'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-espresso hover:bg-sand/50">About</button>
+      <button onclick="switchView('contact'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-espresso hover:bg-sand/50">Contact</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1">
+
+    <!-- ==================== VIEW 1: HOME / OUTLET SELECTOR ==================== -->
+    <section id="view-home" class="view-section">
+      <!-- Prominent Editorial Hero -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-9">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-veg-bg border border-veg/25 text-veg text-xs font-semibold tracking-wide mb-5">
+            <span class="w-2 h-2 rounded-full bg-veg"></span>
+            100% Pure Vegetarian &amp; Eggless Kitchens
+          </div>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-espresso leading-[1.04] tracking-tight">
+            Depresso <span class="text-terracotta">Espresso</span>
+          </h1>
+          <p class="mt-4 font-serif italic text-2xl sm:text-3xl lg:text-[34px] text-roast leading-snug tracking-tight border-l-4 border-terracotta pl-4 sm:pl-5">
+            “Pure veg comfort for impure sleep schedules.”
+          </p>
+          <p class="mt-5 text-base sm:text-lg text-roast-muted leading-relaxed max-w-2xl">
+            Pick your city below to open that outlet’s regional 100% vegetarian menu, check live kitchen hours, get Google Maps directions, or place an order with QR checkout.
+          </p>
+        </div>
+
+        <!-- Subtle Status Bar -->
+        <div class="mt-8 pt-6 border-t border-sand flex flex-wrap items-center justify-between gap-4 text-sm text-roast-muted">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span><strong class="text-espresso">6 Indian Cities</strong> · Distinct Regional Menus</span>
+            <span><strong class="text-espresso">Zero Eggs</strong> · Dedicated Jain Prep Available</span>
+            <span><strong class="text-espresso">Fiber Wi-Fi</strong> · Plug Points at Every Table</span>
+          </div>
+          <div id="live-clock" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-paper border border-sand text-espresso">
+            Checking local time...
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 City Outlets Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Choose Your Outlet</h2>
+            <p class="text-sm text-roast-muted mt-1">Each kitchen carries its own city specials alongside our house-roasted brews.</p>
+          </div>
+        </div>
+
+        <div id="outlets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Reservation Callout Strip -->
+      <div class="bg-espresso text-paper">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <p class="text-xs uppercase tracking-[0.18em] text-sand/80 font-semibold mb-2">Study Group or Late-Night Catchup?</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">Hold a corner table before the evening rush.</h2>
+            <p class="text-sand/80 text-sm sm:text-base mt-2">
+              Book a table at any of our 6 outlets in under 30 seconds. Quiet corners, power sockets, and strong filter coffee waiting for you.
+            </p>
+          </div>
+          <button onclick="switchView('reserve')" class="px-6 py-3.5 rounded-xl bg-paper text-espresso font-semibold text-sm hover:bg-sand transition-colors shrink-0">
+            Reserve a Table →
+          </button>
+        </div>
+      </div>
+
+      <!-- Multi-Outlet Customer Reviews + Write a Review -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">What Regulars Say</h2>
+            <p class="text-sm text-roast-muted mt-1">Notes from students, remote workers, and late-night chai seekers across all 6 cities.</p>
+          </div>
+          <div id="reviews-summary-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-paper border border-sand text-sm font-semibold text-espresso self-start md:self-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Outlet Filter Pills (Clean city names, zero bracketed counts) -->
+        <div id="review-filter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Reviews Grid -->
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Write a Review Card -->
+        <div class="mt-10 bg-paper border border-sand rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="max-w-2xl">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso">Visited an outlet? Leave a review.</h3>
+            <p class="text-sm text-roast-muted mt-1">Tell us what kept you awake (or what we need to fix). Your review publishes live immediately.</p>
+          </div>
+
+          <form id="review-form" onsubmit="handleReviewSubmit(event)" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="rev-name" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Your Name</label>
+              <input id="rev-name" type="text" required placeholder="e.g., Kabir Mehta" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta" />
+            </div>
+
+            <div>
+              <label for="rev-outlet" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Outlet Visited</label>
+              <select id="rev-outlet" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Rating</span>
+              <div id="star-picker" class="flex items-center gap-1.5" role="radiogroup" aria-label="Star Rating">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="rev-text" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Your Review</label>
+              <textarea id="rev-text" rows="3" required minlength="10" placeholder="How was the coffee, food, seating, or Wi-Fi?" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta"></textarea>
+            </div>
+
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p class="text-xs text-roast-muted">Saved locally in your browser so your review stays visible on reload.</p>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-espresso text-paper text-sm font-semibold hover:bg-terracotta transition-colors">
+                Post Review
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: OUTLET MENU ==================== -->
+    <section id="view-menu" class="view-section hidden">
+      <!-- Outlet Hero Banner -->
+      <div class="bg-paper border-b border-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <button onclick="switchView('home')" class="inline-flex items-center gap-2 text-sm font-semibold text-terracotta hover:text-espresso transition-colors">
+              <span>← Back to All 6 Outlets</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <label for="outlet-switcher" class="text-xs font-semibold uppercase tracking-wider text-roast-muted">Switch City:</label>
+              <select id="outlet-switcher" onchange="openOutletMenu(this.value)" class="px-3 py-1.5 rounded-lg bg-cream border border-sand text-sm font-semibold text-espresso focus:outline-none focus:border-terracotta">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+          </div>
+
+          <div id="menu-outlet-banner" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Menu Category Filters -->
+      <div class="sticky top-16 sm:top-20 z-30 bg-cream/95 backdrop-blur border-b border-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <!-- Populated by JS -->
+          </div>
+
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-paper border border-sand text-xs font-semibold text-espresso cursor-pointer select-none">
+            <input id="jain-filter-toggle" type="checkbox" onchange="renderMenuItems()" class="rounded text-veg focus:ring-veg" />
+            <span>Jain-Friendly Only</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Categorized Menu Sections -->
+      <div id="menu-sections-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 space-y-10">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TABLE RESERVATIONS ==================== -->
+    <section id="view-reserve" class="view-section hidden">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="mb-8">
+          <span class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">Table Reservations</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">Save yourself a seat.</h1>
+          <p class="text-sm sm:text-base text-roast-muted mt-2">
+            Reserve a table for solo work sprints, group projects, or weekend catchups across any of our 6 outlets.
+          </p>
+        </div>
+
+        <div class="bg-paper border border-sand rounded-2xl p-6 sm:p-8 shadow-sm">
+          <form id="reserve-form" onsubmit="handleReservationSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="sm:col-span-2">
+              <label for="res-outlet" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Select Outlet</label>
+              <select id="res-outlet" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <div>
+              <label for="res-name" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Full Name</label>
+              <input id="res-name" type="text" required minlength="2" placeholder="e.g., Ananya Verma" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta" />
+            </div>
+
+            <div>
+              <label for="res-phone" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Phone Number</label>
+              <input id="res-phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta" />
+            </div>
+
+            <div>
+              <label for="res-date" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Date</label>
+              <input id="res-date" type="date" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta" />
+            </div>
+
+            <div>
+              <label for="res-time" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Time Slot</label>
+              <select id="res-time" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                <option value="09:00 AM">09:00 AM — Morning Brew</option>
+                <option value="11:30 AM">11:30 AM — Late Morning</option>
+                <option value="02:00 PM">02:00 PM — Lunch Hour</option>
+                <option value="05:00 PM">05:00 PM — Chai &amp; Snacks</option>
+                <option value="07:30 PM">07:30 PM — Evening Catchup</option>
+                <option value="09:30 PM">09:30 PM — Late-Night Session</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="res-guests" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Party Size</label>
+              <select id="res-guests" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                <option value="1">1 Guest (Solo Desk)</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="6">6 Guests (Group Table)</option>
+                <option value="8">8+ Guests (Long Table)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="res-seating" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Seating Preference</label>
+              <select id="res-seating" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                <option value="Window / Power Socket">Window Seat with Power Socket</option>
+                <option value="Outdoor Patio">Outdoor Patio / Courtyard</option>
+                <option value="Quiet Study Corner">Quiet Study Corner</option>
+                <option value="No Preference">No Preference</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="res-notes" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Special Requests (Optional)</label>
+              <textarea id="res-notes" rows="2" placeholder="Jain food prep, birthday pastry note, extra chairs..." class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta"></textarea>
+            </div>
+
+            <div class="sm:col-span-2 pt-2">
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-espresso text-paper font-semibold text-sm hover:bg-terracotta transition-colors">
+                Confirm Table Reservation
+              </button>
+            </div>
+          </form>
+
+          <!-- Reservation Confirmation Card -->
+          <div id="reserve-confirmation" class="hidden mt-6 p-5 rounded-xl bg-veg-bg border border-veg/30 text-espresso">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ABOUT US ==================== -->
+    <section id="view-about" class="view-section hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+        <div class="max-w-3xl">
+          <span class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">Our Story</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso mt-2 leading-tight">
+            Built for 11 PM deadlines, 8 AM lectures, and honest vegetarian food.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-roast-muted leading-relaxed">
+            Depresso Espresso started with a straightforward frustration: most cafés either serve overpriced watered-down coffee with stale croissants, or forget that half of India actually wants proper regional vegetarian snacks alongside a double shot of espresso.
+          </p>
+          <p class="mt-4 text-base text-roast-muted leading-relaxed">
+            So we built six neighborhood cafés across Delhi, Dehradun, Mumbai, Bengaluru, Lucknow, and Ahmedabad. Every outlet roasts Chikmagalur Arabica beans in-house, keeps its kitchen 100% vegetarian and eggless, and celebrates the local street-side comfort food of its own city—from Dehradun Bun Tikki and Mumbai Misal Pav to Lucknow Basket Chaat.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-paper border border-sand rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-veg-bg text-veg flex items-center justify-center font-bold mb-4">100%</div>
+            <h3 class="font-serif text-xl font-bold text-espresso">Pure Veg &amp; Eggless</h3>
+            <p class="text-sm text-roast-muted mt-2 leading-relaxed">
+              Every bakery item, cheesecake, brownie, and sandwich is strictly eggless. We clearly tag dairy, gluten, nuts, and Jain-friendly dishes so you never have to guess.
+            </p>
+          </div>
+          <div class="bg-paper border border-sand rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-sand text-espresso flex items-center justify-center font-serif font-bold mb-4">6</div>
+            <h3 class="font-serif text-xl font-bold text-espresso">Hyper-Local Menus</h3>
+            <p class="text-sm text-roast-muted mt-2 leading-relaxed">
+              We refuse to copy-paste one bland menu across the country. Our Bandra kitchen smells like garlic chutney and cutting chai; our Indiranagar counter pours brass-tumbler filter kaapi.
+            </p>
+          </div>
+          <div class="bg-paper border border-sand rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center font-bold mb-4">Wi-Fi</div>
+            <h3 class="font-serif text-xl font-bold text-espresso">No Awkward Glaring</h3>
+            <p class="text-sm text-roast-muted mt-2 leading-relaxed">
+              Sit for three hours with one filter coffee and a notebook. Every booth has power sockets, stable fiber Wi-Fi, and warm lighting that feels calm rather than clinical.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: CONTACT ==================== -->
+    <section id="view-contact" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">Contact &amp; Locations</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">Talk to a human, not a bot.</h1>
+          <p class="text-sm sm:text-base text-roast-muted mt-2">
+            Have a question about bulk college orders, allergen details, or feedback for a specific outlet? Drop us a note below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Contact Form -->
+          <div class="lg:col-span-6 bg-paper border border-sand rounded-2xl p-6 sm:p-8 shadow-sm h-fit">
+            <h2 class="font-serif text-2xl font-bold text-espresso mb-5">Send a Message</h2>
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div>
+                <label for="con-name" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Your Name</label>
+                <input id="con-name" type="text" required placeholder="e.g., Rohan Kapoor" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta" />
+              </div>
+              <div>
+                <label for="con-email" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Email Address</label>
+                <input id="con-email" type="email" required placeholder="rohan@example.com" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta" />
+              </div>
+              <div>
+                <label for="con-outlet" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Regarding Outlet</label>
+                <select id="con-outlet" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
+                  <option value="General Inquiry">General / All Outlets</option>
+                </select>
+              </div>
+              <div>
+                <label for="con-msg" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1.5">Message</label>
+                <textarea id="con-msg" rows="4" required placeholder="Tell us how we can help..." class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-espresso text-paper font-semibold text-sm hover:bg-terracotta transition-colors">
+                Send Message
+              </button>
+            </form>
+            <div id="contact-confirmation" class="hidden mt-5 p-4 rounded-xl bg-veg-bg border border-veg/30 text-sm text-espresso">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- All 6 Outlet Addresses Directory -->
+          <div class="lg:col-span-6 space-y-4">
+            <h2 class="font-serif text-2xl font-bold text-espresso">Our 6 Kitchens</h2>
+            <div id="contact-outlets-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CLEAN CAFÉ FOOTER ==================== -->
+  <footer class="bg-paper border-t border-sand mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="font-serif text-xl font-bold text-espresso">Depresso Espresso</div>
+          <p class="text-xs text-roast-muted mt-1 italic">“Pure veg comfort for impure sleep schedules.”</p>
+          <p class="text-xs text-roast-muted mt-2">Delhi · Dehradun · Mumbai · Bengaluru · Lucknow · Ahmedabad</p>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-4 text-xs font-semibold text-roast-muted" aria-label="Footer Navigation">
+          <button onclick="switchView('home')" class="hover:text-espresso transition-colors">Outlets</button>
+          <button onclick="switchView('reserve')" class="hover:text-espresso transition-colors">Reservations</button>
+          <button onclick="switchView('about')" class="hover:text-espresso transition-colors">About</button>
+          <button onclick="switchView('contact')" class="hover:text-espresso transition-colors">Contact</button>
+        </nav>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-sand/80 text-xs text-roast-muted flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>© 2026 Depresso Espresso · 100% Pure Vegetarian &amp; Eggless Café</p>
+        <p class="text-veg font-medium">FSSAI Pure Veg Standard · Zero Eggs in All Kitchens</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 bg-espresso/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-paper shadow-2xl border-l border-sand transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 border-b border-sand flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-xl font-bold text-espresso">Your Order</h2>
+        <p id="cart-outlet-label" class="text-xs text-terracotta font-semibold mt-0.5">No outlet selected</p>
+      </div>
+      <button onclick="closeCartDrawer()" class="p-2 rounded-lg text-roast-muted hover:bg-sand/60 hover:text-espresso" aria-label="Close Cart">
+        ✕
+      </button>
+    </div>
+
+    <div id="cart-items-list" class="flex-1 overflow-y-auto px-6 py-4 space-y-3">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="cart-footer" class="border-t border-sand bg-cream/60 px-6 py-5 space-y-3">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-roast-muted">
+          <span>Item Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="flex justify-between text-roast-muted">
+          <span>GST (5%)</span>
+          <span id="cart-gst">₹0</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-espresso pt-2 border-t border-sand">
+          <span>Total Payable</span>
+          <span id="cart-total">₹0</span>
+        </div>
+      </div>
+
+      <button id="proceed-qr-btn" onclick="openPaymentModal()" class="w-full py-3.5 rounded-xl bg-espresso text-paper font-semibold text-sm hover:bg-terracotta transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+        Proceed to QR Payment →
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 3-STAGE QR PAYMENT & THERMAL SLIP MODAL ==================== -->
+  <div id="payment-modal" class="fixed inset-0 z-50 bg-espresso/60 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-paper border border-sand rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden my-8">
+
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-sand flex items-center justify-between bg-cream/60 no-print">
+        <div>
+          <h3 id="payment-modal-title" class="font-serif text-lg font-bold text-espresso">Scan &amp; Pay via UPI QR</h3>
+          <p id="payment-modal-subtitle" class="text-xs text-roast-muted">Order slip unlocks only after UTR verification</p>
+        </div>
+        <button onclick="closePaymentModal()" class="p-2 rounded-lg text-roast-muted hover:bg-sand/70 hover:text-espresso" aria-label="Close Payment Modal">✕</button>
+      </div>
+
+      <!-- STAGE 1: SCAN QR & ENTER 12-DIGIT UTR -->
+      <div id="pay-stage-1" class="p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row items-center gap-5 bg-cream/70 border border-sand rounded-xl p-4">
+          <div class="bg-white p-3 rounded-xl border border-sand shadow-xs shrink-0 text-center">
+            <img id="upi-qr-img" src="" alt="UPI Payment QR Code" class="w-40 h-40 object-contain mx-auto" />
+            <!-- Offline SVG QR Fallback -->
+            <div id="upi-qr-svg-fallback" class="hidden w-40 h-40 mx-auto flex-col items-center justify-center bg-cream text-espresso text-xs font-mono p-2 text-center border border-dashed border-roast-muted rounded-lg">
+              <svg class="w-20 h-20 text-espresso mb-1.5" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                <path d="M4 4h20v20H4V4zm4 4v12h12V8H8zm4 4h4v4h-4v-4zm28-8h20v20H40V4zm4 4v12h12V8H44zm4 4h4v4h-4v-4zM4 40h20v20H4V40zm4 4v12h12V44H8zm4 4h4v4h-4v-4zm20-16h8v8h-8v-8zm12 0h8v8h-8v-8zm-12 12h8v8h-8v-8zm12 4h16v12H44V48zm4 4v4h8v-4h-8zM28 8h8v8h-8V8zm0 16h8v4h-8v-4zm-20 8h16v4H8v-4z"/>
+              </svg>
+              <span>Offline Demo QR</span>
+            </div>
+            <div class="text-[11px] font-mono text-roast-muted mt-1.5">depresso.demo@upi</div>
+          </div>
+
+          <div class="flex-1 text-center sm:text-left space-y-2">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-terracotta/10 text-terracotta text-xs font-semibold">
+              <span>Session expires in</span>
+              <span id="qr-timer" class="font-mono font-bold">05:00</span>
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-wider text-roast-muted font-semibold">Exact Amount</div>
+              <div id="pay-amount-display" class="font-serif text-3xl font-bold text-espresso">₹0</div>
+            </div>
+            <p class="text-xs text-roast-muted leading-relaxed">
+              Scan with GPay, PhonePe, Paytm, or BHIM. Once paid, enter your <strong>12-digit UPI UTR / Reference No.</strong> below to verify and generate your kitchen slip.
+            </p>
+            <p class="text-[11px] text-roast-muted/90 bg-paper px-2.5 py-1.5 rounded-lg border border-sand">
+              Demo Prototype Note: Uses a placeholder UPI ID so no real funds can be debited.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="pay-customer-name" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1">Your Name *</label>
+              <input id="pay-customer-name" type="text" oninput="validatePaymentInputs()" placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-roast-muted mb-1">Order Type</span>
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-cream border border-sand">
+                <button type="button" id="order-type-dinein" onclick="setOrderType('Dine-In')" class="py-1.5 rounded-lg text-xs font-semibold bg-espresso text-paper transition-colors">
+                  Dine-In
+                </button>
+                <button type="button" id="order-type-takeaway" onclick="setOrderType('Takeaway')" class="py-1.5 rounded-lg text-xs font-semibold text-roast-muted hover:text-espresso transition-colors">
+                  Takeaway
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="pay-utr-input" class="block text-xs font-semibold uppercase tracking-wider text-roast-muted">12-Digit UPI UTR / Reference No. *</label>
+              <button type="button" onclick="fillDemoUTR()" class="text-xs font-semibold text-terracotta hover:underline">
+                Demo / Viva: Fill Test UTR
+              </button>
+            </div>
+            <input id="pay-utr-input" type="text" inputmode="numeric" maxlength="12" oninput="handleUTRInput(this)" placeholder="Enter 12-digit numeric UTR (e.g. 432198765432)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand font-mono text-sm text-espresso focus:outline-none focus:border-terracotta" />
+            <p id="utr-helper-text" class="text-[11px] text-roast-muted mt-1">Must be exactly 12 digits from your UPI payment confirmation screen.</p>
+          </div>
+        </div>
+
+        <button id="verify-payment-btn" onclick="startPaymentVerification()" disabled class="w-full py-3.5 rounded-xl bg-espresso text-paper font-semibold text-sm hover:bg-terracotta transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          Verify Payment &amp; Generate Slip
+        </button>
+      </div>
+
+      <!-- STAGE 2: BANK VERIFICATION SPINNER (~1.8s) -->
+      <div id="pay-stage-2" class="hidden p-10 text-center space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-full border-4 border-sand border-t-terracotta animate-spin"></div>
+        <h4 class="font-serif text-xl font-bold text-espresso">Verifying UPI Reference...</h4>
+        <p id="verifying-utr-label" class="text-sm text-roast-muted font-mono">Checking UTR with payment gateway</p>
+        <p class="text-xs text-roast-muted">Please wait while we confirm your payment and unlock your thermal receipt slip.</p>
+      </div>
+
+      <!-- STAGE 3: VERIFIED PRINTABLE THERMAL ORDER SLIP -->
+      <div id="pay-stage-3" class="hidden p-6 space-y-5">
+        <div id="printable-slip" class="receipt-box rounded-xl p-5 text-espresso space-y-4">
+          <div class="text-center border-b border-dashed border-roast-muted/40 pb-3">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-veg-bg text-veg text-xs font-bold tracking-wide mb-2">
+              PAID ✓
+            </div>
+            <h4 class="font-serif text-2xl font-bold tracking-tight">Depresso Espresso</h4>
+            <p id="slip-outlet-name" class="text-xs font-semibold text-terracotta mt-0.5"></p>
+            <p id="slip-outlet-address" class="text-[11px] text-roast-muted"></p>
+          </div>
+
+          <div class="flex items-center justify-between bg-cream rounded-lg px-4 py-3 border border-sand">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-roast-muted font-semibold">Kitchen Token</div>
+              <div id="slip-token" class="font-mono text-2xl font-bold text-espresso">#DE-104</div>
+            </div>
+            <div class="text-right text-xs space-y-0.5">
+              <div id="slip-order-type" class="font-semibold text-espresso">Dine-In</div>
+              <div id="slip-timestamp" class="text-roast-muted"></div>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1 border-b border-dashed border-roast-muted/40 pb-3">
+            <div class="flex justify-between">
+              <span class="text-roast-muted">Customer:</span>
+              <span id="slip-customer" class="font-semibold"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-roast-muted">Verified UPI UTR:</span>
+              <span id="slip-utr" class="font-mono font-semibold"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-roast-muted">Kitchen Standard:</span>
+              <span class="text-veg font-semibold">100% Pure Veg</span>
+            </div>
+          </div>
+
+          <div id="slip-items" class="space-y-1.5 text-xs border-b border-dashed border-roast-muted/40 pb-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="space-y-1 text-xs">
+            <div class="flex justify-between text-roast-muted">
+              <span>Subtotal</span>
+              <span id="slip-subtotal">₹0</span>
+            </div>
+            <div class="flex justify-between text-roast-muted">
+              <span>GST (5%)</span>
+              <span id="slip-gst">₹0</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-espresso pt-1.5 border-t border-sand">
+              <span>Total Paid</span>
+              <span id="slip-total">₹0</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-center text-roast-muted italic pt-1">
+            “Pure veg comfort for impure sleep schedules.” — Present this slip at the counter.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 no-print">
+          <button onclick="window.print()" class="flex-1 py-3 rounded-xl bg-espresso text-paper font-semibold text-sm hover:bg-terracotta transition-colors">
+            Print / Save Slip (PDF)
+          </button>
+          <button onclick="closePaymentModal()" class="flex-1 py-3 rounded-xl bg-sand text-espresso font-semibold text-sm hover:bg-sand/80 transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== OUTLET SWITCH CONFIRMATION MODAL ==================== -->
+  <div id="switch-modal" class="fixed inset-0 z-50 bg-espresso/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-paper border border-sand rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-serif text-xl font-bold text-espresso">Switch Outlet Cart?</h3>
+      <p id="switch-modal-text" class="text-sm text-roast-muted leading-relaxed"></p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="cancelOutletSwitch()" class="flex-1 py-2.5 rounded-xl bg-sand text-espresso text-sm font-semibold hover:bg-sand/80">Keep Current Cart</button>
+        <button onclick="confirmOutletSwitch()" class="flex-1 py-2.5 rounded-xl bg-terracotta text-paper text-sm font-semibold hover:bg-terracotta-dark">Start Fresh Here</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-espresso text-paper text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+    Notification
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       SECTION 1: CONFIGURATION & VERIFIED PURE-VEG DATA
+       - To use a local static UPI QR image, set CUSTOM_QR_IMAGE = './qr.png'
+       - To swap outlet photos for local assets (e.g. './images/dehradun.jpg'),
+         update the `photo` property inside OUTLETS below.
+       ========================================================================= */
+    const CUSTOM_QR_IMAGE = '';
+    const DEMO_UPI_ID = 'depresso.demo@upi';
+
+    // Strictly audited 100% Pure Vegetarian & Eggless photography URLs (zero eggs, zero meat)
+    const PHOTO = {
+      // City café interiors & courtyards
+      cafeDelhi: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80',
+      cafeDehradun: 'https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=80',
+      cafeMumbai: 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=900&q=80',
+      cafeBengaluru: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80',
+      cafeLucknow: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=80',
+      cafeAhmedabad: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+
+      // Pure Veg Indian & Café Dishes (audited vegetarian only)
+      kulcha: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80',
+      momos: 'https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=700&q=80',
+      chole: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80',
+      chaat: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=80',
+      vadapav: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=80',
+      misal: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80',
+      dosa: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=700&q=80',
+      idli: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80',
+      dhokla: 'https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=700&q=80',
+      noodles: 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=700&q=80',
+      grilledSandwich: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80',
+      paneerWrap: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80',
+      pasta: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80',
+      pizza: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80',
+      fries: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=700&q=80',
+      bowl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80',
+
+      // Drinks
+      espresso: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80',
+      coldCoffee: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80',
+      chai: 'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=700&q=80',
+      latte: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80',
+      filterCoffee: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80',
+      cooler: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80',
+      matcha: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80',
+
+      // 100% Eggless Bakery & Desserts
+      brownie: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80',
+      cheesecake: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80',
+      croissant: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80',
+      jalebi: 'https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&w=700&q=80',
+      tiramisu: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80',
+      tart: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=700&q=80',
+    };
+
+    // 6 Indian City Outlets (71 total audited 100% Pure Veg & Eggless items: 12+11+13+12+11+12)
+    // TIP: Replace any `photo` URL below with local files like './images/dehradun.jpg' if hosting offline.
+    const OUTLETS = [
+      {
+        id: 'delhi',
+        city: 'Delhi',
+        area: 'Dilshad Garden',
+        vibe: 'East Delhi Roastery · Brick & Espresso',
+        address: 'Pocket B Market, Near Metro Gate 2, Dilshad Garden, New Delhi 110095',
+        mapQuery: 'Dilshad Garden, New Delhi, India',
+        openHour: 8,
+        closeHour: 23,
+        hoursLabel: '8:00 AM – 11:00 PM',
+        phone: '+91 11 4280 1901',
+        photo: PHOTO.cafeDelhi,
+        tagline: 'Strong cold coffee, tandoori snacks, and zero traffic stress once you step inside.',
+        menu: [
+          { id: 'del-1', name: 'Peri-Peri Paneer Kulcha', category: 'City Specials', price: 210, desc: 'Crisp Amritsari-style buttered kulcha stuffed with smoky peri-peri paneer and pickled onions.', photo: PHOTO.kulcha, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'del-2', name: 'Tandoori Veg Momos (8 pcs)', category: 'City Specials', price: 195, desc: 'Char-grilled vegetable dumplings tossed in creamy spiced marinade with mint chutney.', photo: PHOTO.momos, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'del-3', name: 'Old Delhi Chole Kulche Bowl', category: 'City Specials', price: 220, desc: 'Tangy Pindi chole topped with ginger juliennes, served with two toasted mini kulchas.', photo: PHOTO.chole, tags: ['Jain-Friendly Option', 'Contains Gluten'] },
+          { id: 'del-4', name: 'Dilli Aloo Tikki Chaat', category: 'City Specials', price: 165, desc: 'Double-crisped potato patties finished with chilled curd, tamarind, and roasted cumin.', photo: PHOTO.chaat, tags: ['Contains Dairy', 'Gluten-Free'] },
+          { id: 'del-5', name: 'Masala Cold Coffee', category: 'Hot & Cold Drinks', price: 185, desc: 'Double-shot espresso blended thick with milk, roasted cardamom, and dark cocoa.', photo: PHOTO.coldCoffee, tags: ['Contains Dairy', 'Nut-Free'] },
+          { id: 'del-6', name: 'Double Shot Depresso', category: 'Hot & Cold Drinks', price: 140, desc: 'Pure 100% Chikmagalur Arabica pulled dark for mornings when sleep did not happen.', photo: PHOTO.espresso, tags: ['Vegan', 'Gluten-Free', 'Jain-Friendly'] },
+          { id: 'del-7', name: 'Kala Khatta Espresso Tonic', category: 'Hot & Cold Drinks', price: 190, desc: 'Chilled tonic water layered with house kala khatta reduction and fresh espresso.', photo: PHOTO.cooler, tags: ['Vegan', 'Jain-Friendly'] },
+          { id: 'del-8', name: 'Smoked Paneer Tikka Sourdough', category: 'Café Bites & Mains', price: 280, desc: 'Toasted artisan sourdough layered with charred malai paneer, mint pesto, and melted cheddar.', photo: PHOTO.grilledSandwich, tags: ['100% Eggless', 'Contains Dairy', 'Contains Gluten'] },
+          { id: 'del-9', name: 'Truffle Mushroom Arrabbiata', category: 'Café Bites & Mains', price: 310, desc: 'Al dente penne in slow-simmered spicy tomato garlic sauce with sautéed button mushrooms.', photo: PHOTO.pasta, tags: ['Contains Gluten', 'Nut-Free'] },
+          { id: 'del-10', name: 'Peri-Peri Loaded Fries', category: 'Café Bites & Mains', price: 175, desc: 'Skin-on golden fries dusted with house peri-peri spice and jalapeño cheese drizzle.', photo: PHOTO.fries, tags: ['Contains Dairy', 'Gluten-Free'] },
+          { id: 'del-11', name: 'Dark Chocolate Espresso Brownie', category: 'Desserts & Bakery', price: 160, desc: 'Fudgy 70% dark chocolate brownie infused with freshly pulled espresso. Served warm.', photo: PHOTO.brownie, tags: ['100% Eggless', 'Contains Dairy'] },
+          { id: 'del-12', name: 'Biscoff Baked Cheesecake', category: 'Desserts & Bakery', price: 245, desc: 'Velvety eggless cream cheese slice on a caramelized spiced biscuit crust.', photo: PHOTO.cheesecake, tags: ['100% Eggless', 'Contains Dairy'] },
+        ],
+      },
+      {
+        id: 'dehradun',
+        city: 'Dehradun',
+        area: 'Rajpur Road',
+        vibe: 'Foothills Courtyard · Pine & Sunlight',
+        address: '142 Rajpur Road, Near Jakhan Chowk, Dehradun, Uttarakhand 248001',
+        mapQuery: '142 Rajpur Road, Near Jakhan Chowk, Dehradun, Uttarakhand',
+        openHour: 7,
+        closeHour: 22,
+        hoursLabel: '7:30 AM – 10:30 PM',
+        phone: '+91 135 273 4410',
+        photo: PHOTO.cafeDehradun,
+        tagline: 'Misty valley mornings, warm bun tikkis, and quiet wooden tables overlooking the hills.',
+        menu: [
+          { id: 'ddn-1', name: 'Dehradun Bun Tikki', category: 'City Specials', price: 135, desc: 'Soft toasted sweet bun packed with crisp aloo tikki, green coriander chutney, and tamarind.', photo: PHOTO.grilledSandwich, tags: ['100% Eggless', 'Contains Gluten'] },
+          { id: 'ddn-2', name: 'Pahadi Herb Maggi', category: 'City Specials', price: 145, desc: 'Classic hill-station noodles upgraded with fresh mountain herbs, green chillies, and melted butter.', photo: PHOTO.noodles, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'ddn-3', name: 'Doon Valley Veg Momos', category: 'City Specials', price: 165, desc: 'Delicate steamed dumplings stuffed with cabbage, paneer, and ginger; fiery red sesame dip.', photo: PHOTO.momos, tags: ['Contains Gluten', 'Nut-Free'] },
+          { id: 'ddn-4', name: 'Artisanal Ginger Adrak Chai', category: 'Hot & Cold Drinks', price: 110, desc: 'Slow-boiled Assam tea crushed with fresh mountain ginger and green cardamom pods.', photo: PHOTO.chai, tags: ['Contains Dairy', 'Jain-Friendly'] },
+          { id: 'ddn-5', name: 'Cinnamon Hazelnut Latte', category: 'Hot & Cold Drinks', price: 195, desc: 'Silky micro-foamed milk poured over double espresso with toasted hazelnut and cinnamon.', photo: PHOTO.latte, tags: ['Contains Dairy', 'Contains Nuts'] },
+          { id: 'ddn-6', name: 'Buransh (Rhododendron) Cooler', category: 'Hot & Cold Drinks', price: 160, desc: 'Refreshing Uttarakhand rhododendron blossom spritz with lime and crushed mint.', photo: PHOTO.cooler, tags: ['Vegan', 'Gluten-Free', 'Jain-Friendly'] },
+          { id: 'ddn-7', name: 'Basil Pesto Margherita Flatbread', category: 'Café Bites & Mains', price: 275, desc: 'Thin crisp flatbread topped with San Marzano sauce, fresh mozzarella, and garden basil.', photo: PHOTO.pizza, tags: ['Contains Dairy', 'Contains Gluten', 'Jain-Friendly Option'] },
+          { id: 'ddn-8', name: 'Roasted Corn & Spinach Panini', category: 'Café Bites & Mains', price: 240, desc: 'Pressed whole-wheat panini filled with creamy charred sweet corn and baby spinach.', photo: PHOTO.grilledSandwich, tags: ['100% Eggless', 'Contains Dairy'] },
+          { id: 'ddn-9', name: 'Garlic Herb Potato Wedges', category: 'Café Bites & Mains', price: 155, desc: 'Thick-cut wedges tossed in rosemary, sea salt, and house smoked tomato dip.', photo: PHOTO.fries, tags: ['Vegan', 'Gluten-Free'] },
+          { id: 'ddn-10', name: 'Walnut Fudge Brownie', category: 'Desserts & Bakery', price: 175, desc: 'Rich eggless dark chocolate brownie studded with roasted Himalayan walnuts.', photo: PHOTO.brownie, tags: ['100% Eggless', 'Contains Nuts', 'Contains Dairy'] },
+          { id: 'ddn-11', name: 'Butter Almond Croissant', category: 'Desserts & Bakery', price: 185, desc: 'Flaky laminated eggless pastry filled with sweet toasted almond frangipane.', photo: PHOTO.croissant, tags: ['100% Eggless', 'Contains Nuts'] },
+        ],
+      },
+      {
+        id: 'mumbai',
+        city: 'Mumbai',
+        area: 'Bandra West',
+        vibe: 'Bandra Patio · Sea Breeze & Vinyl',
+        address: 'Lane 16, Pali Hill, Bandra West, Mumbai, Maharashtra 400050',
+        mapQuery: 'Pali Hill, Bandra West, Mumbai, Maharashtra',
+        openHour: 8,
+        closeHour: 23,
+        hoursLabel: '8:00 AM – 11:30 PM',
+        phone: '+91 22 2600 8821',
+        photo: PHOTO.cafeMumbai,
+        tagline: 'From monsoon cutting chai to Bandra-style butter vada pav, built for the city that never sleeps.',
+        menu: [
+          { id: 'mum-1', name: 'Classic Butter Vada Pav', category: 'City Specials', price: 120, desc: 'Crisp spiced batata vada tucked in toasted ladi pav with fiery dry garlic chutney and fried chilli.', photo: PHOTO.vadapav, tags: ['Contains Gluten', 'Contains Dairy'] },
+          { id: 'mum-2', name: 'Spicy Misal Pav', category: 'City Specials', price: 195, desc: 'Sprouted moth bean curry topped with crunchy farsan, diced onions, lemon, and two buttered pavs.', photo: PHOTO.misal, tags: ['Contains Gluten', 'Nut-Free'] },
+          { id: 'mum-3', name: 'Bombay Masala Grill Sandwich', category: 'City Specials', price: 185, desc: 'Three-tier toasted sandwich layered with spiced potato, beetroot, cucumber, green chutney, and cheese.', photo: PHOTO.grilledSandwich, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'mum-4', name: 'Kanda Bhajji & Chutney Basket', category: 'City Specials', price: 150, desc: 'Crispy monsoon-style gram-flour onion fritters served piping hot with mint-coriander dip.', photo: PHOTO.fries, tags: ['Vegan', 'Gluten-Free'] },
+          { id: 'mum-5', name: 'Mumbai Cutting Chai', category: 'Hot & Cold Drinks', price: 95, desc: 'Strong tapri-style masala chai brewed with crushed ginger, lemongrass, and cardamom.', photo: PHOTO.chai, tags: ['Contains Dairy', 'Jain-Friendly'] },
+          { id: 'mum-6', name: 'Vietnamese Iced Cold Brew', category: 'Hot & Cold Drinks', price: 215, desc: '18-hour steeped cold brew poured over ice and sweet condensed milk.', photo: PHOTO.coldCoffee, tags: ['Contains Dairy', 'Gluten-Free'] },
+          { id: 'mum-7', name: 'Kokum Espresso Fizz', category: 'Hot & Cold Drinks', price: 195, desc: 'Coastal Konkan kokum syrup shaken with chilled sparkling water and a bright espresso float.', photo: PHOTO.cooler, tags: ['Vegan', 'Jain-Friendly'] },
+          { id: 'mum-8', name: 'Oat Milk Flat White', category: 'Hot & Cold Drinks', price: 225, desc: 'Velvety barista oat milk textured over our signature medium-dark espresso roast.', photo: PHOTO.latte, tags: ['Vegan', 'Dairy-Free', 'Jain-Friendly'] },
+          { id: 'mum-9', name: 'Avocado & Roasted Chickpea Bowl', category: 'Café Bites & Mains', price: 320, desc: 'Quinoa, spiced crispy chickpeas, sliced avocado, cherry tomatoes, and lemon-tahini dressing.', photo: PHOTO.bowl, tags: ['Vegan', 'Gluten-Free', 'Jain-Friendly Option'] },
+          { id: 'mum-10', name: 'Paneer Bhurji Wrap', category: 'Café Bites & Mains', price: 230, desc: 'Whole-wheat tortilla rolled with Mumbai-spiced scrambled cottage cheese and pickled slaw.', photo: PHOTO.paneerWrap, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'mum-11', name: 'Pesto Cherry Tomato Pasta', category: 'Café Bites & Mains', price: 315, desc: 'Spaghetti tossed in fresh basil-pine nut pesto, blistered cherry tomatoes, and vegetarian parmesan.', photo: PHOTO.pasta, tags: ['Contains Dairy', 'Contains Nuts'] },
+          { id: 'mum-12', name: 'Classic Espresso Tiramisu', category: 'Desserts & Bakery', price: 255, desc: 'Eggless mascarpone cream layered with espresso-soaked savoiardi and bitter cocoa dust.', photo: PHOTO.tiramisu, tags: ['100% Eggless', 'Contains Dairy'] },
+          { id: 'mum-13', name: 'Dark Chocolate Sea-Salt Tart', category: 'Desserts & Bakery', price: 220, desc: 'Crisp cocoa pastry shell filled with silky Belgian dark chocolate ganache and flaky salt.', photo: PHOTO.tart, tags: ['100% Eggless', 'Contains Dairy'] },
+        ],
+      },
+      {
+        id: 'bengaluru',
+        city: 'Bengaluru',
+        area: 'Indiranagar',
+        vibe: 'Garden Veranda · Filter Brew & Rain',
+        address: '100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038',
+        mapQuery: '100 Feet Road, Indiranagar, Bengaluru, Karnataka',
+        openHour: 7,
+        closeHour: 23,
+        hoursLabel: '7:00 AM – 11:00 PM',
+        phone: '+91 80 4123 9045',
+        photo: PHOTO.cafeBengaluru,
+        tagline: 'Where 80:20 Chikmagalur filter kaapi meets crisp benne dosas and high-speed fiber Wi-Fi.',
+        menu: [
+          { id: 'blr-1', name: 'Crispy Benne Dosa', category: 'City Specials', price: 180, desc: 'Golden Davangere-style white-butter dosa with soft spiced potato palya and coconut chutney.', photo: PHOTO.dosa, tags: ['Contains Dairy', 'Gluten-Free'] },
+          { id: 'blr-2', name: 'Ghee Podi Button Idli', category: 'City Specials', price: 165, desc: 'Pillowy steamed mini idlis tossed generously in pure desi ghee and roasted gunpowder podi.', photo: PHOTO.idli, tags: ['Contains Dairy', 'Gluten-Free', 'Jain-Friendly'] },
+          { id: 'blr-3', name: 'Maddur Vada Platter (4 pcs)', category: 'City Specials', price: 145, desc: 'Crunchy semolina, rice flour, and curry-leaf fritters served with fresh ginger-coconut chutney.', photo: PHOTO.chaat, tags: ['Vegan', 'Nut-Free'] },
+          { id: 'blr-4', name: 'Avarekalu Masala Toast', category: 'City Specials', price: 190, desc: 'Seasonal spiced hyacinth-bean mash grilled over crusty sourdough with coriander butter.', photo: PHOTO.grilledSandwich, tags: ['100% Eggless', 'Contains Dairy'] },
+          { id: 'blr-5', name: 'Authentic Brass Filter Coffee', category: 'Hot & Cold Drinks', price: 125, desc: 'Traditional 80% Arabica, 20% chicory decoction frothed high in a brass davara-tumbler.', photo: PHOTO.filterCoffee, tags: ['Contains Dairy', 'Jain-Friendly'] },
+          { id: 'blr-6', name: 'Single-Origin Chikmagalur Pour Over', category: 'Hot & Cold Drinks', price: 210, desc: 'Light-medium estate roast brewed manually for clean caramel and citrus tasting notes.', photo: PHOTO.espresso, tags: ['Vegan', 'Gluten-Free', 'Jain-Friendly'] },
+          { id: 'blr-7', name: 'Iced Ceremonial Matcha Latte', category: 'Hot & Cold Drinks', price: 235, desc: 'Whisked Japanese green tea poured over chilled milk and lightly sweetened with vanilla.', photo: PHOTO.matcha, tags: ['Contains Dairy', 'Gluten-Free'] },
+          { id: 'blr-8', name: 'Mediterranean Hummus & Pita Bowl', category: 'Café Bites & Mains', price: 295, desc: 'Creamy roasted-garlic hummus, warm herb pita, falafel bites, olives, and pickled veggies.', photo: PHOTO.bowl, tags: ['Vegan', 'Contains Gluten'] },
+          { id: 'blr-9', name: 'Charred Veg & Feta Flatbread', category: 'Café Bites & Mains', price: 285, desc: 'Wood-fired style flatbread with bell peppers, caramelized onions, olives, and crumbled feta.', photo: PHOTO.pizza, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'blr-10', name: 'Smoky Chipotle Paneer Wrap', category: 'Café Bites & Mains', price: 245, desc: 'Grilled cottage cheese strips, crisp lettuce, and smoky chipotle mayo in a warm wrap.', photo: PHOTO.paneerWrap, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'blr-11', name: 'Mysore Pak Cheesecake (Eggless)', category: 'Desserts & Bakery', price: 250, desc: 'Our Bengaluru bestseller: eggless baked cheesecake layered over a warm ghee Mysore Pak base.', photo: PHOTO.cheesecake, tags: ['100% Eggless', 'Contains Dairy'] },
+          { id: 'blr-12', name: 'Filter Coffee Tiramisu', category: 'Desserts & Bakery', price: 240, desc: 'South Indian filter decoction meets velvety eggless mascarpone in a chilled glass jar.', photo: PHOTO.tiramisu, tags: ['100% Eggless', 'Contains Dairy'] },
+        ],
+      },
+      {
+        id: 'lucknow',
+        city: 'Lucknow',
+        area: 'Gomti Nagar',
+        vibe: 'Heritage Arch Lounge · Slow Evenings',
+        address: 'Patrakarpuram Crossing, Vibhuti Khand, Gomti Nagar, Lucknow, UP 226010',
+        mapQuery: 'Patrakarpuram, Gomti Nagar, Lucknow, Uttar Pradesh',
+        openHour: 9,
+        closeHour: 23,
+        hoursLabel: '9:00 AM – 11:00 PM',
+        phone: '+91 522 409 7712',
+        photo: PHOTO.cafeLucknow,
+        tagline: 'Slow-crafted Awadhi vegetarian specials paired with saffron lattes and unhurried conversations.',
+        menu: [
+          { id: 'lko-1', name: 'Royal Basket Chaat', category: 'City Specials', price: 195, desc: 'Crisp grated-potato tokri filled with spiced matar, dahi bhalla, pomegranate, and chutneys.', photo: PHOTO.chaat, tags: ['Contains Dairy', 'Gluten-Free'] },
+          { id: 'lko-2', name: 'Veg Galouti Kebab Roll', category: 'City Specials', price: 235, desc: 'Melt-in-the-mouth smoked rajma-mushroom galouti wrapped in flaky ulte tawe ka paratha.', photo: PHOTO.paneerWrap, tags: ['Contains Gluten', 'Nut-Free'] },
+          { id: 'lko-3', name: 'Lucknowi Matar Kulcha', category: 'City Specials', price: 185, desc: 'Slow-cooked white pea masala finished with lime and roasted jeera, paired with buttered kulcha.', photo: PHOTO.chole, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'lko-4', name: 'Kesar Badam Latte', category: 'Hot & Cold Drinks', price: 215, desc: 'Espresso steamed with saffron-infused milk and crushed roasted Kashmiri almonds.', photo: PHOTO.latte, tags: ['Contains Dairy', 'Contains Nuts', 'Jain-Friendly'] },
+          { id: 'lko-5', name: 'Nawabi Elaichi Kulhad Chai', category: 'Hot & Cold Drinks', price: 105, desc: 'Fragrant cardamom tea served piping hot in an earthy clay kulhad.', photo: PHOTO.chai, tags: ['Contains Dairy', 'Jain-Friendly'] },
+          { id: 'lko-6', name: 'Roasted Hazelnut Cold Coffee', category: 'Hot & Cold Drinks', price: 195, desc: 'Thick café-style blended iced coffee finished with toasted hazelnut syrup.', photo: PHOTO.coldCoffee, tags: ['Contains Dairy', 'Contains Nuts'] },
+          { id: 'lko-7', name: 'Awadhi Paneer Tikka Sandwich', category: 'Café Bites & Mains', price: 245, desc: 'Saffron-marinated cottage cheese grilled inside crusty multigrain bread with mint mayo.', photo: PHOTO.grilledSandwich, tags: ['100% Eggless', 'Contains Dairy'] },
+          { id: 'lko-8', name: 'Creamy Rose-Sauce Penne', category: 'Café Bites & Mains', price: 290, desc: 'Rich pink tomato-cream sauce pasta topped with sweet corn, olives, and chili flakes.', photo: PHOTO.pasta, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'lko-9', name: 'Spiced Cheese Garlic Bread', category: 'Café Bites & Mains', price: 165, desc: 'Four slices of toasted baguette smothered in roasted garlic butter and mozzarella.', photo: PHOTO.pizza, tags: ['Contains Dairy', 'Contains Gluten'] },
+          { id: 'lko-10', name: 'Shahi Malai Toast (Eggless)', category: 'Desserts & Bakery', price: 190, desc: 'Ghee-toasted brioche soaked in saffron rabri and topped with pistachios and rose petals.', photo: PHOTO.tart, tags: ['100% Eggless', 'Contains Dairy', 'Contains Nuts'] },
+          { id: 'lko-11', name: 'Warm Chocolate Lava Brownie', category: 'Desserts & Bakery', price: 185, desc: 'Gooey eggless dark chocolate brownie served with a drizzle of espresso fudge.', photo: PHOTO.brownie, tags: ['100% Eggless', 'Contains Dairy'] },
+        ],
+      },
+      {
+        id: 'ahmedabad',
+        city: 'Ahmedabad',
+        area: 'Sindhu Bhavan Road',
+        vibe: 'Minimalist Courtyard · Warm Terracotta',
+        address: 'Bodakdev, Sindhu Bhavan Marg, Ahmedabad, Gujarat 380054',
+        mapQuery: 'Sindhu Bhavan Road, Bodakdev, Ahmedabad, Gujarat',
+        openHour: 8,
+        closeHour: 24,
+        hoursLabel: '8:00 AM – 12:00 AM',
+        phone: '+91 79 4800 3319',
+        photo: PHOTO.cafeAhmedabad,
+        tagline: 'Open till midnight on SBR with 100% pure veg & Jain-friendly comfort plates and crisp brews.',
+        menu: [
+          { id: 'amd-1', name: 'Nylon Khaman Dhokla', category: 'City Specials', price: 135, desc: 'Feather-light steamed gram-flour dhokla tempered with mustard seeds, curry leaves, and sweet-tangy glaze.', photo: PHOTO.dhokla, tags: ['Vegan', 'Gluten-Free', 'Jain-Friendly'] },
+          { id: 'amd-2', name: 'Gujarati Masala Khakhra Platter', category: 'City Specials', price: 155, desc: 'Crisp roasted methi and jeera khakhras served with salsa, cheese dip, and dry garlic chutney.', photo: PHOTO.chaat, tags: ['Contains Dairy', 'Jain-Friendly Option'] },
+          { id: 'amd-3', name: 'Fafda & Jalebi Combo', category: 'City Specials', price: 175, desc: 'Crunchy besan fafda strips paired with raw papaya sambharo and warm saffron-soaked jalebis.', photo: PHOTO.jalebi, tags: ['Contains Gluten', 'Jain-Friendly'] },
+          { id: 'amd-4', name: 'Amdavadi Cheese Chutney Grill', category: 'City Specials', price: 195, desc: 'Generously buttered grilled sandwich loaded with coriander chutney, sev, and melted cheese.', photo: PHOTO.grilledSandwich, tags: ['Contains Dairy', 'Jain-Friendly Option'] },
+          { id: 'amd-5', name: 'SBR Thick Cold Coffee', category: 'Hot & Cold Drinks', price: 195, desc: 'Ultra-creamy double espresso shake topped with dark chocolate shavings.', photo: PHOTO.coldCoffee, tags: ['Contains Dairy', 'Jain-Friendly'] },
+          { id: 'amd-6', name: 'Pudina Adrak Masala Chai', category: 'Hot & Cold Drinks', price: 105, desc: 'Classic Gujarati-style milk tea brewed strong with fresh mint leaves and ginger.', photo: PHOTO.chai, tags: ['Contains Dairy', 'Jain-Friendly'] },
+          { id: 'amd-7', name: 'Classic Iced Americano', category: 'Hot & Cold Drinks', price: 155, desc: 'Crisp double shot of house-roasted espresso poured over crystal ice and cold water.', photo: PHOTO.espresso, tags: ['Vegan', 'Gluten-Free', 'Jain-Friendly'] },
+          { id: 'amd-8', name: 'Jain Margherita Sourdough Pizza', category: 'Café Bites & Mains', price: 295, desc: 'Zero onion-garlic tomato sauce, fresh buffalo mozzarella, and sweet basil on crisp sourdough.', photo: PHOTO.pizza, tags: ['Contains Dairy', 'Jain-Friendly'] },
+          { id: 'amd-9', name: 'Mexican Salsa & Nacho Bowl', category: 'Café Bites & Mains', price: 240, desc: 'House tortilla chips layered with warm cheese sauce, black beans, sweet corn, and jalapeños.', photo: PHOTO.bowl, tags: ['Contains Dairy', 'Gluten-Free', 'Jain-Friendly Option'] },
+          { id: 'amd-10', name: 'Herbed Paneer & Bell Pepper Panini', category: 'Café Bites & Mains', price: 255, desc: 'Pressed Italian-herb panini stuffed with grilled cottage cheese and roasted peppers.', photo: PHOTO.grilledSandwich, tags: ['100% Eggless', 'Contains Dairy', 'Jain-Friendly Option'] },
+          { id: 'amd-11', name: 'Kesar Pista Shrikhand Tart (Eggless)', category: 'Desserts & Bakery', price: 215, desc: 'Buttery eggless shortcrust tart piped with chilled saffron-pistachio shrikhand mousse.', photo: PHOTO.tart, tags: ['100% Eggless', 'Contains Dairy', 'Contains Nuts', 'Jain-Friendly'] },
+          { id: 'amd-12', name: 'Belgian Chocolate Croissant', category: 'Desserts & Bakery', price: 190, desc: 'Flaky eggless pain au chocolat baked fresh every morning with rich dark chocolate batons.', photo: PHOTO.croissant, tags: ['100% Eggless', 'Contains Dairy'] },
+        ],
+      },
+    ];
+
+    // 30 Distinct Reviews (5 per outlet)
+    const INITIAL_REVIEWS = [
+      // Delhi (5)
+      { id: 'r-del-1', outletId: 'delhi', name: 'Riya Malhotra', rating: 5, date: '2 days ago', text: 'Finally a proper café in Dilshad Garden where you do not have to travel across Delhi for good espresso. The Peri-Peri Paneer Kulcha is unreal.' },
+      { id: 'r-del-2', outletId: 'delhi', name: 'Karan Bedi', rating: 5, date: '5 days ago', text: 'Sat here for 4 hours finishing my semester report. Wi-Fi stayed steady and the Masala Cold Coffee kept me going.' },
+      { id: 'r-del-3', outletId: 'delhi', name: 'Sneha Tiwari', rating: 4, date: '1 week ago', text: 'Loved the Tandoori Veg Momos and the Smoked Paneer Sourdough. Gets busy around 7 PM on weekends, so reserve ahead.' },
+      { id: 'r-del-4', outletId: 'delhi', name: 'Arjun Khanna', rating: 5, date: '2 weeks ago', text: '100% eggless Biscoff cheesecake that actually tastes rich and creamy. Zero awkwardness about working with a laptop.' },
+      { id: 'r-del-5', outletId: 'delhi', name: 'Megha Joshi', rating: 5, date: '3 weeks ago', text: 'The Kala Khatta Espresso Tonic sounded unusual on the menu, tried it on a dare, and now I order it every single visit.' },
+
+      // Dehradun (5)
+      { id: 'r-ddn-1', outletId: 'dehradun', name: 'Adeep Gupta', rating: 5, date: '3 days ago', text: 'Best spot on Rajpur Road after college lectures. Dehradun Bun Tikki paired with a Cinnamon Hazelnut Latte is pure comfort.' },
+      { id: 'r-ddn-2', outletId: 'dehradun', name: 'Tanya Rawat', rating: 5, date: '6 days ago', text: 'The outdoor pine courtyard in the evening is peaceful. Pahadi Herb Maggi tastes way better than regular hostel noodles.' },
+      { id: 'r-ddn-3', outletId: 'dehradun', name: 'Pranav Negi', rating: 4, date: '1 week ago', text: 'Great Adrak Chai and genuinely polite baristas. Wish they stayed open past 10:30 PM on Fridays.' },
+      { id: 'r-ddn-4', outletId: 'dehradun', name: 'Ishita Bisht', rating: 5, date: '2 weeks ago', text: 'Buransh Cooler is so refreshing after walking up from Jakhan. Also love that every single pastry is 100% eggless.' },
+      { id: 'r-ddn-5', outletId: 'dehradun', name: 'Siddharth Verma', rating: 5, date: '3 weeks ago', text: 'Walnut Fudge Brownie warmed up with a double shot of espresso is my weekly exam-prep ritual.' },
+
+      // Mumbai (5)
+      { id: 'r-mum-1', outletId: 'mumbai', name: 'Devika Nair', rating: 5, date: '1 day ago', text: 'A Bandra café that serves legit spicy Misal Pav and a proper Oat Milk Flat White without charging ₹600. Instant favorite.' },
+      { id: 'r-mum-2', outletId: 'mumbai', name: 'Zainab Merchant', rating: 5, date: '4 days ago', text: 'Tried the Kokum Espresso Fizz during a humid afternoon and it genuinely revived me. The patio seating is lovely.' },
+      { id: 'r-mum-3', outletId: 'mumbai', name: 'Rohan Deshmukh', rating: 4, date: '1 week ago', text: 'Butter Vada Pav with dry garlic chutney hits the spot. Parking in Pali Hill is tight, so take an auto.' },
+      { id: 'r-mum-4', outletId: 'mumbai', name: 'Neha Kulkarni', rating: 5, date: '2 weeks ago', text: 'Eggless Tiramisu is hard to get right in Mumbai, and theirs is genuinely light and coffee-forward.' },
+      { id: 'r-mum-5', outletId: 'mumbai', name: 'Varun Shetty', rating: 5, date: '3 weeks ago', text: 'Fast QR ordering from the table—did not even have to pause my call to order another Cutting Chai.' },
+
+      // Bengaluru (5)
+      { id: 'r-blr-1', outletId: 'bengaluru', name: 'Karthik Rao', rating: 5, date: '2 days ago', text: 'Indiranagar has 50 cafés, but this is the only one where I can get crispy Benne Dosa and a Chikmagalur pour-over on the same table.' },
+      { id: 'r-blr-2', outletId: 'bengaluru', name: 'Ananya Iyer', rating: 5, date: '5 days ago', text: 'Mysore Pak Cheesecake sounds wild until you take the first bite. Easily the smartest fusion dessert in town.' },
+      { id: 'r-blr-3', outletId: 'bengaluru', name: 'Nikhil Menon', rating: 5, date: '1 week ago', text: 'Ghee Podi Button Idli + Brass Filter Coffee at 8 AM before work is unbeatable. Plug points under every bench.' },
+      { id: 'r-blr-4', outletId: 'bengaluru', name: 'Shruti Hegde', rating: 4, date: '2 weeks ago', text: 'Love the garden veranda vibe and clear allergen tags. Matcha latte could be slightly less sweet, otherwise great.' },
+      { id: 'r-blr-5', outletId: 'bengaluru', name: 'Pratik Jain', rating: 5, date: '3 weeks ago', text: 'Clean 100% pure veg kitchen and they happily made the idli and filter coffee completely Jain-friendly.' },
+
+      // Lucknow (5)
+      { id: 'r-lko-1', outletId: 'lucknow', name: 'Aayush Srivastava', rating: 5, date: '3 days ago', text: 'Veg Galouti Kebab Roll in Gomti Nagar that actually melts in your mouth. Paired with Kesar Badam Latte, it is unbeatable.' },
+      { id: 'r-lko-2', outletId: 'lucknow', name: 'Farah Siddiqui', rating: 5, date: '6 days ago', text: 'The heritage arches and warm lighting make this look like a real neighborhood lounge. Royal Basket Chaat is super crisp.' },
+      { id: 'r-lko-3', outletId: 'lucknow', name: 'Harshvardhan Rai', rating: 4, date: '1 week ago', text: 'Shahi Malai Toast is rich and indulgent. Great place to bring family since the entire menu is pure veg.' },
+      { id: 'r-lko-4', outletId: 'lucknow', name: 'Pooja Awasthi', rating: 5, date: '2 weeks ago', text: 'Nawabi Elaichi Kulhad Chai on a cool evening with friends—honestly better vibes than the noisy malls nearby.' },
+      { id: 'r-lko-5', outletId: 'lucknow', name: 'Manav Tandon', rating: 5, date: '3 weeks ago', text: 'Clean seating, polite staff, strong cold coffee, and zero pushiness when you stay for a couple of hours.' },
+
+      // Ahmedabad (5)
+      { id: 'r-amd-1', outletId: 'ahmedabad', name: 'Hetvi Patel', rating: 5, date: '1 day ago', text: 'Finally an SBR café open till midnight with proper Jain options. The Jain Margherita Sourdough Pizza is genuinely crisp.' },
+      { id: 'r-amd-2', outletId: 'ahmedabad', name: 'Darshan Shah', rating: 5, date: '4 days ago', text: 'Kesar Pista Shrikhand Tart is brilliant. Brought my parents here for Sunday morning Fafda-Jalebi and cold coffee.' },
+      { id: 'r-amd-3', outletId: 'ahmedabad', name: 'Krina Desai', rating: 5, date: '1 week ago', text: 'SBR Thick Cold Coffee lives up to the name. Love the understated courtyard without loud music blasting.' },
+      { id: 'r-amd-4', outletId: 'ahmedabad', name: 'Yash Parmar', rating: 4, date: '2 weeks ago', text: 'Nylon Khaman Dhokla is super fresh and soft. The Amdavadi Cheese Chutney Grill is my go-to 11 PM snack.' },
+      { id: 'r-amd-5', outletId: 'ahmedabad', name: 'Maitri Joshi', rating: 5, date: '3 weeks ago', text: 'Appreciate how clearly every dish lists Jain-Friendly and 100% Eggless tags. Makes ordering for a big group effortless.' },
+    ];
+
+    /* =========================================================================
+       SECTION 2: APPLICATION STATE
+       ========================================================================= */
+    let currentView = 'home';
+    let selectedOutletId = null;
+    let activeCategory = 'All';
+    let activeReviewFilter = 'all';
+    let selectedStarRating = 5;
+    let selectedOrderType = 'Dine-In';
+
+    let cart = {
+      outletId: null,
+      items: [], // [{ id, qty }]
+    };
+    let pendingSwitchItem = null;
+
+    let qrTimerInterval = null;
+    let qrSecondsLeft = 300;
+    let reviews = [];
+
+    /* =========================================================================
+       SECTION 3: UTILITY HELPERS (ALL EXPLICITLY DEFINED)
+       ========================================================================= */
+    function formatLocalTime(date) {
+      return date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+
+    function isOutletOpenNow(outlet) {
+      const hour = new Date().getHours();
+      return hour >= outlet.openHour && hour < outlet.closeHour;
+    }
+
+    function getMapUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function getOutletById(id) {
+      return OUTLETS.find(o => o.id === id) || null;
+    }
+
+    function findMenuItem(outletId, itemId) {
+      const outlet = getOutletById(outletId);
+      if (!outlet) return null;
+      return outlet.menu.find(item => item.id === itemId) || null;
+    }
+
+    function getCartTotals() {
+      if (!cart.outletId || cart.items.length === 0) {
+        return { count: 0, subtotal: 0, gst: 0, total: 0 };
+      }
+      let count = 0;
+      let subtotal = 0;
+      cart.items.forEach(entry => {
+        const item = findMenuItem(cart.outletId, entry.id);
+        if (item) {
+          count += entry.qty;
+          subtotal += item.price * entry.qty;
+        }
+      });
+      const gst = Math.round(subtotal * 0.05);
+      return { count, subtotal, gst, total: subtotal + gst };
+    }
+
+    function getFallbackPhoto(label) {
+      return `https://placehold.co/700x450/E8DFD1/2C1D18?text=${encodeURIComponent(label || 'Depresso Espresso')}`;
+    }
+
+    function getCategoryFallbackSVG(category) {
+      if (category === 'Hot & Cold Drinks') {
+        return `<svg class="w-10 h-10 text-terracotta/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-5v3m4-3v3m4-3v3"/></svg>`;
+      }
+      if (category === 'Desserts & Bakery') {
+        return `<svg class="w-10 h-10 text-terracotta/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21H4v-5a8 8 0 0116 0v5zM12 8V4m0 0a2 2 0 100-4"/></svg>`;
+      }
+      return `<svg class="w-10 h-10 text-terracotta/70" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4.97 0 9 4.03 9 9H3c0-4.97 4.03-9 9-9zm-9 9h18v2a7 7 0 01-14 0v-2z"/></svg>`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+      }, 2600);
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem('depresso_cart_v3', JSON.stringify(cart));
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem('depresso_cart_v3');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) {
+            cart = parsed;
+          }
+        }
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    function loadReviewsFromStorage() {
+      try {
+        const raw = localStorage.getItem('depresso_reviews_v3');
+        const userReviews = raw ? JSON.parse(raw) : [];
+        reviews = [...userReviews, ...INITIAL_REVIEWS];
+      } catch (e) {
+        reviews = [...INITIAL_REVIEWS];
+      }
+    }
+
+    function saveUserReview(newReview) {
+      try {
+        const raw = localStorage.getItem('depresso_reviews_v3');
+        const existing = raw ? JSON.parse(raw) : [];
+        existing.unshift(newReview);
+        localStorage.setItem('depresso_reviews_v3', JSON.stringify(existing));
+      } catch (e) { /* ignore storage restrictions */ }
+      reviews.unshift(newReview);
+    }
+
+    /* =========================================================================
+       SECTION 4: VIEW NAVIGATION & CONTEXTUAL CART VISIBILITY
+       ========================================================================= */
+    function updateCartButtonVisibility() {
+      const btn = document.getElementById('nav-cart-btn');
+      const countEl = document.getElementById('nav-cart-count');
+      if (!btn || !countEl) return;
+
+      const { count } = getCartTotals();
+      countEl.textContent = count;
+
+      // Cart button stays strictly hidden on the landing/outlets page until an outlet is selected
+      if (currentView === 'home' || !selectedOutletId) {
+        btn.classList.add('hidden');
+        btn.classList.remove('inline-flex');
+      } else {
+        btn.classList.remove('hidden');
+        btn.classList.add('inline-flex');
+      }
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.dataset.nav === viewName) {
+          link.classList.add('bg-sand/70', 'text-espresso');
+          link.classList.remove('text-roast-muted');
+        } else {
+          link.classList.remove('bg-sand/70', 'text-espresso');
+          link.classList.add('text-roast-muted');
+        }
+      });
+
+      updateCartButtonVisibility();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (!menu) return;
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    /* =========================================================================
+       SECTION 5: RENDER HOME OUTLETS & CONTACT DIRECTORY
+       ========================================================================= */
+    function renderHomeOutlets() {
+      const grid = document.getElementById('outlets-grid');
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) {
+        clockEl.textContent = `Local Time: ${formatLocalTime(new Date())}`;
+      }
+      if (!grid) return;
+
+      grid.innerHTML = OUTLETS.map(outlet => {
+        const isOpen = isOutletOpenNow(outlet);
+        const statusBadge = isOpen
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-veg-bg text-veg text-xs font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-veg"></span>Open Now</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sand text-roast-muted text-xs font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-roast-muted"></span>Closed</span>`;
+
+        return `
+          <article class="group bg-paper border border-sand rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-terracotta/40 transition-all flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-sand cursor-pointer" onclick="openOutletMenu('${outlet.id}')">
+              <img
+                src="${outlet.photo}"
+                alt="Depresso Espresso ${outlet.city} - ${outlet.area}"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.onerror=null; this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');}"
+              />
+              <div class="hidden w-full h-full items-center justify-center bg-sand text-roast-muted text-sm font-serif px-4 text-center">
+                Depresso Espresso · ${outlet.city}
+              </div>
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-espresso/85 backdrop-blur-xs text-paper text-[11px] font-medium">
+                ${outlet.vibe}
+              </div>
+              <div class="absolute bottom-3 right-3">
+                ${statusBadge}
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-espresso group-hover:text-terracotta transition-colors cursor-pointer" onclick="openOutletMenu('${outlet.id}')">
+                    ${outlet.city}
+                  </h3>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-terracotta">${outlet.area}</p>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-cream border border-sand text-roast">
+                  ${outlet.menu.length} Veg Items
+                </span>
+              </div>
+
+              <p class="text-sm text-roast-muted mt-3 leading-relaxed flex-1">
+                ${outlet.tagline}
+              </p>
+
+              <div class="mt-4 pt-3.5 border-t border-sand/80 text-xs text-roast-muted space-y-1">
+                <p class="truncate" title="${outlet.address}"><span class="font-semibold text-espresso">Address:</span> ${outlet.address}</p>
+                <p><span class="font-semibold text-espresso">Hours:</span> ${outlet.hoursLabel}</p>
+              </div>
+
+              <div class="mt-4 flex items-center gap-2.5">
+                <button onclick="openOutletMenu('${outlet.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-espresso text-paper text-sm font-semibold hover:bg-terracotta transition-colors">
+                  Explore Menu →
+                </button>
+                <a href="${getMapUrl(outlet.mapQuery)}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-cream border border-sand text-espresso text-sm font-semibold hover:bg-sand transition-colors" title="Open Google Maps Directions">
+                  Directions ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function populateOutletSelectsAndDirectory() {
+      const ids = ['outlet-switcher', 'res-outlet', 'rev-outlet'];
+      ids.forEach(selectId => {
+        const el = document.getElementById(selectId);
+        if (!el) return;
+        el.innerHTML = OUTLETS.map(o => `<option value="${o.id}">${o.city} — ${o.area}</option>`).join('');
+      });
+
+      const contactSelect = document.getElementById('con-outlet');
+      if (contactSelect) {
+        contactSelect.innerHTML = `<option value="General Inquiry">General / All Outlets</option>` +
+          OUTLETS.map(o => `<option value="${o.city} (${o.area})">${o.city} — ${o.area}</option>`).join('');
+      }
+
+      const dirList = document.getElementById('contact-outlets-list');
+      if (dirList) {
+        dirList.innerHTML = OUTLETS.map(o => `
+          <div class="bg-paper border border-sand rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-lg font-bold text-espresso">${o.city}</h3>
+              <span class="text-[11px] font-semibold text-terracotta">${o.area}</span>
+            </div>
+            <p class="text-xs text-roast-muted leading-relaxed">${o.address}</p>
+            <p class="text-xs text-roast-muted">${o.hoursLabel} · ${o.phone}</p>
+            <a href="${getMapUrl(o.mapQuery)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-terracotta hover:underline pt-1">
+              Get Google Maps Directions ↗
+            </a>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* =========================================================================
+       SECTION 6: OUTLET MENU VIEW & FILTERING
+       ========================================================================= */
+    function openOutletMenu(outletId) {
+      const outlet = getOutletById(outletId);
+      if (!outlet) return;
+
+      selectedOutletId = outletId;
+      activeCategory = 'All';
+
+      const switcher = document.getElementById('outlet-switcher');
+      if (switcher) switcher.value = outletId;
+
+      const jainToggle = document.getElementById('jain-filter-toggle');
+      if (jainToggle) jainToggle.checked = false;
+
+      renderOutletBanner(outlet);
+      renderCategoryTabs(outlet);
+      renderMenuItems();
+      switchView('menu');
+    }
+
+    function renderOutletBanner(outlet) {
+      const banner = document.getElementById('menu-outlet-banner');
+      if (!banner) return;
+      const isOpen = isOutletOpenNow(outlet);
+
+      banner.innerHTML = `
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-veg-bg text-veg text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-veg"></span> 100% Pure Veg Kitchen
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold ${isOpen ? 'bg-veg-bg text-veg' : 'bg-sand text-roast-muted'}">
+              ${isOpen ? 'Open Now' : 'Currently Closed'} · ${outlet.hoursLabel}
+            </span>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+            Depresso Espresso — ${outlet.city} <span class="text-terracotta">(${outlet.area})</span>
+          </h1>
+          <p class="text-sm sm:text-base text-roast-muted leading-relaxed">${outlet.tagline}</p>
+          <p class="text-xs text-roast-muted"><span class="font-semibold text-espresso">Location:</span> ${outlet.address}</p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="${getMapUrl(outlet.mapQuery)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cream border border-sand text-xs font-semibold text-espresso hover:bg-sand transition-colors">
+              Google Maps Directions ↗
+            </a>
+            <button onclick="switchView('reserve'); document.getElementById('res-outlet').value='${outlet.id}';" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cream border border-sand text-xs font-semibold text-espresso hover:bg-sand transition-colors">
+              Book a Table Here
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="relative h-52 sm:h-60 rounded-2xl overflow-hidden border border-sand bg-sand">
+            <img
+              src="${outlet.photo}"
+              alt="${outlet.city} outlet interior"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null; this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');}"
+            />
+            <div class="hidden w-full h-full items-center justify-center bg-sand text-roast-muted font-serif text-sm">
+              Depresso Espresso · ${outlet.city}
+            </div>
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-espresso/85 text-paper text-xs font-medium">
+              ${outlet.vibe}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCategoryTabs(outlet) {
+      const tabsEl = document.getElementById('category-tabs');
+      if (!tabsEl) return;
+
+      const categories = ['All', 'City Specials', 'Hot & Cold Drinks', 'Café Bites & Mains', 'Desserts & Bakery'];
+      tabsEl.innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button onclick="setMenuCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${isActive ? 'bg-espresso text-paper' : 'bg-paper border border-sand text-roast hover:bg-sand/60'}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setMenuCategory(cat) {
+      activeCategory = cat;
+      const outlet = getOutletById(selectedOutletId);
+      if (outlet) {
+        renderCategoryTabs(outlet);
+        renderMenuItems();
+      }
+    }
+
+    function renderMenuItems() {
+      const container = document.getElementById('menu-sections-container');
+      const outlet = getOutletById(selectedOutletId);
+      if (!container || !outlet) return;
+
+      const jainOnly = document.getElementById('jain-filter-toggle')?.checked || false;
+      const allCategories = ['City Specials', 'Hot & Cold Drinks', 'Café Bites & Mains', 'Desserts & Bakery'];
+      const categoriesToShow = activeCategory === 'All' ? allCategories : [activeCategory];
+
+      let totalRendered = 0;
+
+      const htmlParts = categoriesToShow.map(cat => {
+        const items = outlet.menu.filter(item => {
+          if (item.category !== cat) return false;
+          if (jainOnly && !item.tags.some(t => t.toLowerCase().includes('jain'))) return false;
+          return true;
+        });
+
+        if (items.length === 0) return '';
+        totalRendered += items.length;
+
+        const cardsHtml = items.map(item => {
+          const inCart = cart.outletId === outlet.id ? cart.items.find(c => c.id === item.id) : null;
+          const qty = inCart ? inCart.qty : 0;
+
+          const actionHtml = qty > 0
+            ? `<div class="inline-flex items-center gap-2 bg-espresso text-paper rounded-xl px-2 py-1">
+                 <button onclick="updateCartItem('${outlet.id}', '${item.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-terracotta font-bold text-base leading-none">−</button>
+                 <span class="text-sm font-bold min-w-[1.25rem] text-center">${qty}</span>
+                 <button onclick="updateCartItem('${outlet.id}', '${item.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-terracotta font-bold text-base leading-none">+</button>
+               </div>`
+            : `<button onclick="updateCartItem('${outlet.id}', '${item.id}', 1)" class="px-4 py-2 rounded-xl bg-cream border border-espresso/20 text-espresso text-xs font-bold hover:bg-espresso hover:text-paper transition-colors">
+                 + Add
+               </button>`;
+
+          const tagsHtml = item.tags.map(tag => {
+            const isVegHighlight = tag.includes('Jain') || tag.includes('Eggless') || tag.includes('Vegan');
+            return `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${isVegHighlight ? 'bg-veg-bg text-veg' : 'bg-cream text-roast-muted border border-sand'}">${tag}</span>`;
+          }).join('');
+
+          return `
+            <div class="bg-paper border border-sand rounded-2xl overflow-hidden flex flex-col shadow-xs hover:border-terracotta/40 transition-all">
+              <div class="relative h-44 bg-sand/60 overflow-hidden">
+                <img
+                  src="${item.photo}"
+                  alt="${item.name}"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null; this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');}"
+                />
+                <div class="hidden w-full h-full flex-col items-center justify-center gap-1.5 bg-cream text-roast-muted p-4 text-center">
+                  ${getCategoryFallbackSVG(item.category)}
+                  <span class="text-xs font-medium">${item.name}</span>
+                </div>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-start gap-2">
+                    <span class="veg-mark mt-1" title="100% Pure Vegetarian"></span>
+                    <h3 class="font-serif text-lg font-bold text-espresso leading-snug">${item.name}</h3>
+                  </div>
+                  <span class="font-semibold text-espresso text-base shrink-0">₹${item.price}</span>
+                </div>
+
+                <p class="text-xs text-roast-muted mt-2 leading-relaxed flex-1">${item.desc}</p>
+
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  ${tagsHtml}
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-sand/70 flex items-center justify-between">
+                  <span class="text-[11px] text-roast-muted font-medium">${item.category}</span>
+                  ${actionHtml}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <div class="flex items-baseline justify-between mb-4 border-b border-sand pb-2">
+              <h2 class="font-serif text-2xl font-bold text-espresso">${cat}</h2>
+              <span class="text-xs font-semibold text-roast-muted">${items.length} ${items.length === 1 ? 'item' : 'items'}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (totalRendered === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 bg-paper border border-sand rounded-2xl">
+            <p class="font-serif text-xl font-bold text-espresso">No dishes match this filter.</p>
+            <p class="text-sm text-roast-muted mt-1">Try turning off the Jain-Friendly toggle or switching categories.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = htmlParts;
+      }
+    }
+
+    /* =========================================================================
+       SECTION 7: CART MANAGEMENT & OUTLET SWITCH HANDLING
+       ========================================================================= */
+    function updateCartItem(outletId, itemId, delta) {
+      if (delta > 0 && cart.outletId && cart.outletId !== outletId && cart.items.length > 0) {
+        const currentOutlet = getOutletById(cart.outletId);
+        const newOutlet = getOutletById(outletId);
+        pendingSwitchItem = { outletId, itemId };
+        const textEl = document.getElementById('switch-modal-text');
+        if (textEl) {
+          textEl.textContent = `Your cart currently has items from ${currentOutlet?.city} (${currentOutlet?.area}). Would you like to clear that cart and start a fresh order at ${newOutlet?.city} (${newOutlet?.area})?`;
+        }
+        const modal = document.getElementById('switch-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+        return;
+      }
+
+      if (!cart.outletId || cart.items.length === 0) {
+        cart.outletId = outletId;
+      }
+
+      const existing = cart.items.find(c => c.id === itemId);
+      if (existing) {
+        existing.qty += delta;
+        if (existing.qty <= 0) {
+          cart.items = cart.items.filter(c => c.id !== itemId);
+        }
+      } else if (delta > 0) {
+        cart.items.push({ id: itemId, qty: 1 });
+        const item = findMenuItem(outletId, itemId);
+        if (item) showToast(`Added ${item.name} to cart`);
+      }
+
+      if (cart.items.length === 0) {
+        cart.outletId = null;
+      }
+
+      saveCartToStorage();
+      updateCartButtonVisibility();
+      renderCartDrawer();
+      if (currentView === 'menu') renderMenuItems();
+    }
+
+    function cancelOutletSwitch() {
+      pendingSwitchItem = null;
+      const modal = document.getElementById('switch-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmOutletSwitch() {
+      if (!pendingSwitchItem) return;
+      const { outletId, itemId } = pendingSwitchItem;
+      cart = { outletId, items: [{ id: itemId, qty: 1 }] };
+      pendingSwitchItem = null;
+      saveCartToStorage();
+      cancelOutletSwitch();
+      updateCartButtonVisibility();
+      renderCartDrawer();
+      renderMenuItems();
+      showToast('Started a fresh cart for this outlet');
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cart-backdrop')?.classList.remove('hidden');
+      document.getElementById('cart-drawer')?.classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-backdrop')?.classList.add('hidden');
+      document.getElementById('cart-drawer')?.classList.add('translate-x-full');
+    }
+
+    function renderCartDrawer() {
+      const listEl = document.getElementById('cart-items-list');
+      const outletLabel = document.getElementById('cart-outlet-label');
+      const proceedBtn = document.getElementById('proceed-qr-btn');
+      if (!listEl || !outletLabel) return;
+
+      const { count, subtotal, gst, total } = getCartTotals();
+      const outlet = getOutletById(cart.outletId);
+
+      outletLabel.textContent = outlet ? `${outlet.city} — ${outlet.area}` : 'Your cart is empty';
+      document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
+      document.getElementById('cart-gst').textContent = `₹${gst}`;
+      document.getElementById('cart-total').textContent = `₹${total}`;
+
+      if (proceedBtn) proceedBtn.disabled = count === 0;
+
+      if (count === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-14 space-y-2">
+            <p class="font-serif text-lg font-bold text-espresso">Nothing in your cup yet.</p>
+            <p class="text-xs text-roast-muted">Add any 100% pure veg dish or brew from the menu to get started.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = cart.items.map(entry => {
+        const item = findMenuItem(cart.outletId, entry.id);
+        if (!item) return '';
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream border border-sand">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="veg-mark"></span>
+                <p class="text-sm font-semibold text-espresso truncate">${item.name}</p>
+              </div>
+              <p class="text-xs text-roast-muted mt-0.5">₹${item.price} × ${entry.qty} = <strong class="text-espresso">₹${item.price * entry.qty}</strong></p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-paper border border-sand rounded-lg px-1.5 py-1 shrink-0">
+              <button onclick="updateCartItem('${cart.outletId}', '${item.id}', -1)" class="w-6 h-6 rounded text-espresso hover:bg-sand font-bold">−</button>
+              <span class="text-xs font-bold w-5 text-center">${entry.qty}</span>
+              <button onclick="updateCartItem('${cart.outletId}', '${item.id}', 1)" class="w-6 h-6 rounded text-espresso hover:bg-sand font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       SECTION 8: STRICT 3-STAGE UPI QR PAYMENT & THERMAL ORDER SLIP
+       ========================================================================= */
+    function setOrderType(type) {
+      selectedOrderType = type;
+      const dineBtn = document.getElementById('order-type-dinein');
+      const takeBtn = document.getElementById('order-type-takeaway');
+      if (!dineBtn || !takeBtn) return;
+
+      if (type === 'Dine-In') {
+        dineBtn.className = 'py-1.5 rounded-lg text-xs font-semibold bg-espresso text-paper transition-colors';
+        takeBtn.className = 'py-1.5 rounded-lg text-xs font-semibold text-roast-muted hover:text-espresso transition-colors';
+      } else {
+        takeBtn.className = 'py-1.5 rounded-lg text-xs font-semibold bg-espresso text-paper transition-colors';
+        dineBtn.className = 'py-1.5 rounded-lg text-xs font-semibold text-roast-muted hover:text-espresso transition-colors';
+      }
+    }
+
+    function openPaymentModal() {
+      const { count, total } = getCartTotals();
+      if (count === 0) return;
+
+      closeCartDrawer();
+
+      document.getElementById('pay-stage-1').classList.remove('hidden');
+      document.getElementById('pay-stage-2').classList.add('hidden');
+      document.getElementById('pay-stage-3').classList.add('hidden');
+      document.getElementById('payment-modal-title').textContent = 'Scan & Pay via UPI QR';
+      document.getElementById('payment-modal-subtitle').textContent = 'Order slip unlocks only after UTR verification';
+
+      document.getElementById('pay-amount-display').textContent = `₹${total}`;
+      document.getElementById('pay-utr-input').value = '';
+      setOrderType('Dine-In');
+      validatePaymentInputs();
+
+      const qrImg = document.getElementById('upi-qr-img');
+      const qrFallback = document.getElementById('upi-qr-svg-fallback');
+      qrImg.classList.remove('hidden');
+      qrFallback.classList.add('hidden');
+      qrFallback.classList.remove('flex');
+
+      if (CUSTOM_QR_IMAGE) {
+        qrImg.src = CUSTOM_QR_IMAGE;
+      } else {
+        const upiUri = `upi://pay?pa=${DEMO_UPI_ID}&pn=Depresso%20Espresso&am=${total}&cu=INR&tn=CafeOrder`;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUri)}`;
+      }
+      qrImg.onerror = function () {
+        this.onerror = null;
+        this.classList.add('hidden');
+        qrFallback.classList.remove('hidden');
+        qrFallback.classList.add('flex');
+      };
+
+      clearInterval(qrTimerInterval);
+      qrSecondsLeft = 300;
+      updateQRTimerDisplay();
+      qrTimerInterval = setInterval(() => {
+        qrSecondsLeft--;
+        if (qrSecondsLeft <= 0) {
+          clearInterval(qrTimerInterval);
+          const timerEl = document.getElementById('qr-timer');
+          if (timerEl) timerEl.textContent = 'Expired';
+        } else {
+          updateQRTimerDisplay();
+        }
+      }, 1000);
+
+      const modal = document.getElementById('payment-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateQRTimerDisplay() {
+      const m = String(Math.floor(qrSecondsLeft / 60)).padStart(2, '0');
+      const s = String(qrSecondsLeft % 60).padStart(2, '0');
+      const el = document.getElementById('qr-timer');
+      if (el) el.textContent = `${m}:${s}`;
+    }
+
+    function closePaymentModal() {
+      clearInterval(qrTimerInterval);
+      const modal = document.getElementById('payment-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleUTRInput(input) {
+      input.value = input.value.replace(/\D/g, '').slice(0, 12);
+      validatePaymentInputs();
+    }
+
+    function fillDemoUTR() {
+      const nameInput = document.getElementById('pay-customer-name');
+      if (nameInput && !nameInput.value.trim()) {
+        nameInput.value = 'Aarav Sharma';
+      }
+      const random12 = '4' + String(Math.floor(10000000000 + Math.random() * 89999999999));
+      document.getElementById('pay-utr-input').value = random12;
+      validatePaymentInputs();
+    }
+
+    function validatePaymentInputs() {
+      const name = document.getElementById('pay-customer-name')?.value.trim() || '';
+      const utr = document.getElementById('pay-utr-input')?.value.trim() || '';
+      const btn = document.getElementById('verify-payment-btn');
+      const helper = document.getElementById('utr-helper-text');
+      const isValidUTR = /^\d{12}$/.test(utr);
+
+      if (helper) {
+        if (utr.length === 0) {
+          helper.textContent = 'Must be exactly 12 digits from your UPI payment confirmation screen.';
+          helper.className = 'text-[11px] text-roast-muted mt-1';
+        } else if (isValidUTR) {
+          helper.textContent = '✓ Valid 12-digit UTR format ready for verification.';
+          helper.className = 'text-[11px] text-veg font-semibold mt-1';
+        } else {
+          helper.textContent = `${utr.length}/12 digits entered — keep typing.`;
+          helper.className = 'text-[11px] text-terracotta mt-1';
+        }
+      }
+
+      if (btn) {
+        btn.disabled = !(name.length >= 2 && isValidUTR);
+      }
+    }
+
+    function startPaymentVerification() {
+      const customerName = document.getElementById('pay-customer-name').value.trim();
+      const utr = document.getElementById('pay-utr-input').value.trim();
+
+      if (customerName.length < 2 || !/^\d{12}$/.test(utr)) return;
+
+      clearInterval(qrTimerInterval);
+
+      const outlet = getOutletById(cart.outletId);
+      const totals = getCartTotals();
+      const itemsSnapshot = cart.items.map(entry => {
+        const item = findMenuItem(cart.outletId, entry.id);
+        return item ? { name: item.name, qty: entry.qty, price: item.price } : null;
+      }).filter(Boolean);
+
+      // Stage 2: ~1.8s Bank Verification Spinner
+      document.getElementById('pay-stage-1').classList.add('hidden');
+      document.getElementById('pay-stage-2').classList.remove('hidden');
+      document.getElementById('verifying-utr-label').textContent = `Verifying UTR ${utr} · ₹${totals.total}`;
+
+      setTimeout(() => {
+        // Clear cart ONLY after verification succeeds
+        cart = { outletId: null, items: [] };
+        saveCartToStorage();
+        updateCartButtonVisibility();
+        renderCartDrawer();
+        if (currentView === 'menu') renderMenuItems();
+
+        // Stage 3: Thermal Order Slip
+        const tokenNum = `#DE-${Math.floor(100 + Math.random() * 899)}`;
+        document.getElementById('payment-modal-title').textContent = 'Payment Verified — Order Slip';
+        document.getElementById('payment-modal-subtitle').textContent = 'Your kitchen order is now being prepared';
+
+        document.getElementById('slip-outlet-name').textContent = outlet ? `${outlet.city} — ${outlet.area}` : 'Depresso Espresso';
+        document.getElementById('slip-outlet-address').textContent = outlet ? outlet.address : '';
+        document.getElementById('slip-token').textContent = tokenNum;
+        document.getElementById('slip-order-type').textContent = selectedOrderType;
+        document.getElementById('slip-timestamp').textContent = new Date().toLocaleString('en-IN', {
+          day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+        });
+        document.getElementById('slip-customer').textContent = customerName;
+        document.getElementById('slip-utr').textContent = utr;
+
+        document.getElementById('slip-items').innerHTML = itemsSnapshot.map(it => `
+          <div class="flex justify-between gap-2">
+            <span>${it.qty} × ${it.name}</span>
+            <span class="font-semibold">₹${it.price * it.qty}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('slip-subtotal').textContent = `₹${totals.subtotal}`;
+        document.getElementById('slip-gst').textContent = `₹${totals.gst}`;
+        document.getElementById('slip-total').textContent = `₹${totals.total}`;
+
+        document.getElementById('pay-stage-2').classList.add('hidden');
+        document.getElementById('pay-stage-3').classList.remove('hidden');
+      }, 1800);
+    }
+
+    /* =========================================================================
+       SECTION 9: MULTI-OUTLET REVIEWS (30 TOTAL) & WRITE A REVIEW FORM
+       ========================================================================= */
+    function renderReviewsSection() {
+      const tabsEl = document.getElementById('review-filter-tabs');
+      const gridEl = document.getElementById('reviews-grid');
+      const summaryEl = document.getElementById('reviews-summary-badge');
+
+      // Filter pills cleanly labeled WITHOUT bracketed counts
+      if (tabsEl) {
+        const filters = [
+          { id: 'all', label: 'All Outlets' },
+          ...OUTLETS.map(o => ({ id: o.id, label: o.city }))
+        ];
+        tabsEl.innerHTML = filters.map(f => {
+          const isActive = activeReviewFilter === f.id;
+          return `
+            <button onclick="setReviewFilter('${f.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${isActive ? 'bg-espresso text-paper' : 'bg-paper border border-sand text-roast hover:bg-sand/60'}">
+              ${f.label}
+            </button>
+          `;
+        }).join('');
+      }
+
+      let displayedReviews = [];
+      let avgPool = reviews;
+
+      if (activeReviewFilter === 'all') {
+        // 6 featured reviews (one per city) + any newly posted reviews
+        const userPosted = reviews.filter(r => r.isUserSubmitted);
+        const featuredPerCity = OUTLETS.map(o =>
+          reviews.find(r => r.outletId === o.id && !r.isUserSubmitted)
+        ).filter(Boolean);
+        displayedReviews = [...userPosted, ...featuredPerCity];
+      } else {
+        // All 5+ reviews for that individual city
+        displayedReviews = reviews.filter(r => r.outletId === activeReviewFilter);
+        avgPool = displayedReviews;
+      }
+
+      if (summaryEl && avgPool.length > 0) {
+        const avg = (avgPool.reduce((sum, r) => sum + r.rating, 0) / avgPool.length).toFixed(1);
+        summaryEl.innerHTML = `<span class="text-amber-600">★ ${avg}</span> <span class="text-roast-muted font-normal">Average Rating</span>`;
+      }
+
+      if (gridEl) {
+        gridEl.innerHTML = displayedReviews.map(rev => {
+          const outlet = getOutletById(rev.outletId);
+          const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+          return `
+            <article class="bg-paper border border-sand rounded-2xl p-5 flex flex-col justify-between shadow-xs">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-amber-600 text-sm tracking-wide" aria-label="${rev.rating} out of 5 stars">${stars}</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-cream border border-sand text-[11px] font-semibold text-terracotta">
+                    ${outlet ? `${outlet.city} · ${outlet.area}` : rev.outletId}
+                  </span>
+                </div>
+                <p class="text-sm text-roast leading-relaxed">“${rev.text}”</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-sand/70 flex items-center justify-between text-xs text-roast-muted">
+                <span class="font-semibold text-espresso">${rev.name}</span>
+                <span>${rev.date}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    function setReviewFilter(filterId) {
+      activeReviewFilter = filterId;
+      renderReviewsSection();
+    }
+
+    function renderStarPicker() {
+      const container = document.getElementById('star-picker');
+      if (!container) return;
+      container.innerHTML = [1, 2, 3, 4, 5].map(val => `
+        <button type="button" onclick="setStarRating(${val})" class="text-2xl leading-none p-1 transition-transform hover:scale-110 ${val <= selectedStarRating ? 'text-amber-500' : 'text-sand'}" aria-label="${val} stars">
+          ★
+        </button>
+      `).join('');
+    }
+
+    function setStarRating(val) {
+      selectedStarRating = val;
+      renderStarPicker();
+    }
+
+    function handleReviewSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('rev-name').value.trim();
+      const outletId = document.getElementById('rev-outlet').value;
+      const text = document.getElementById('rev-text').value.trim();
+
+      if (!name || text.length < 10) return;
+
+      const newRev = {
+        id: 'rev-user-' + Date.now(),
+        outletId,
+        name,
+        rating: selectedStarRating,
+        date: 'Just now',
+        text,
+        isUserSubmitted: true,
+      };
+
+      saveUserReview(newRev);
+      activeReviewFilter = outletId;
+      renderReviewsSection();
+
+      event.target.reset();
+      selectedStarRating = 5;
+      renderStarPicker();
+      showToast('Thanks! Your review has been published.');
+    }
+
+    /* =========================================================================
+       SECTION 10: TABLE RESERVATIONS & CONTACT FORMS
+       ========================================================================= */
+    function handleReservationSubmit(event) {
+      event.preventDefault();
+      const outlet = getOutletById(document.getElementById('res-outlet').value);
+      const name = document.getElementById('res-name').value.trim();
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+      const guests = document.getElementById('res-guests').value;
+      const seating = document.getElementById('res-seating').value;
+      const bookingCode = 'DE-TBL-' + Math.floor(1000 + Math.random() * 9000);
+
+      const box = document.getElementById('reserve-confirmation');
+      box.innerHTML = `
+        <div class="font-serif text-lg font-bold text-veg">✓ Table Reserved (${bookingCode})</div>
+        <p class="text-sm mt-1">
+          We’ve held a table for <strong>${guests}</strong> under <strong>${name}</strong> at
+          <strong>Depresso Espresso — ${outlet.city} (${outlet.area})</strong> on <strong>${date}</strong> at <strong>${time}</strong> (${seating}).
+        </p>
+      `;
+      box.classList.remove('hidden');
+      event.target.reset();
+      setDefaultReservationDate();
+      showToast('Table reservation confirmed!');
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('con-name').value.trim();
+      const outlet = document.getElementById('con-outlet').value;
+      const box = document.getElementById('contact-confirmation');
+      box.innerHTML = `<strong>Message received, ${name}!</strong> Our ${outlet} manager will reply to your email shortly.`;
+      box.classList.remove('hidden');
+      event.target.reset();
+      showToast('Message sent successfully.');
+    }
+
+    function setDefaultReservationDate() {
+      const dateInput = document.getElementById('res-date');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        dateInput.value = today;
+      }
+    }
+
+    /* =========================================================================
+       SECTION 11: INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCartFromStorage();
+      loadReviewsFromStorage();
+      populateOutletSelectsAndDirectory();
+      renderHomeOutlets();
+      renderReviewsSection();
+      renderStarPicker();
+      setDefaultReservationDate();
+      updateCartButtonVisibility();
+    });
+  </script>
+</body>
+</html>
